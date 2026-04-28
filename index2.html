@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <title>Te amooo!</title>
+    <link rel="icon" type="image/png" href="https://w7.pngwing.com/pngs/997/899/png-transparent-red-heart-illustration-heart-icon-3d-red-heart-love-heart-emoticon.png">
+</head>
+</head>
+<style>
+main {
+    width: 90%;
+    margin:  0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+}
+
+body {
+    background: linear-gradient(rgb(247, 140, 158), white);
+}
+
+h1 {
+    text-align: center;
+    background-color: rgb(196, 0, 33);
+    font-size: 40px;
+    box-shadow: 0px 10px rgb(185, 185, 185);
+}
+
+.contador {
+      font-size: 80px;
+      color: #000000;
+ }
+
+ div {
+    font-size: 40px;
+    font-family: 'Dancing Script', cursive;
+    margin-left: 50px;
+    border: 2px solid red;
+    border-radius: 25px;
+ }
+
+ h2 {
+    font-size: 35px;
+    border-radius: 30px;
+    border: 2px solid purple;
+    margin-left: 50px;
+ }
+
+ p {
+    margin-left: 20px;
+    font-size: 25px;
+ }
+
+ p2 {
+    margin-left: 90px;
+    font-size: 25px;
+ }
+
+ p3 {
+    margin-left: 20px;
+    font-size: 25px;
+ }
+
+ button {
+    text-decoration: underline red ;
+    border: none;
+    font-size: 20px;
+    margin-left: 130px;
+ }
+
+ button2 {
+   color: rgb(87, 250, 87);
+   border: none;
+   font-size: 20px;
+   margin-left: 50px;
+   margin-right: 300px;
+   background-color: gray;
+   border-radius: 20px;
+ }
+
+ .div2 {
+    background: none;
+    font-size: 20px;
+    margin-left: 100px;
+ }
+
+</style>
+<main>
+<body>
+    <h1>Nós nos conhecemos há...</h1>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div id="contador"></div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <h2>Nossa Tragtória com Datas</h2>
+    <br>
+    <br>
+    <p>22 de Setembro de 2025<br>
+       Nós nos Conhecemos</p>
+    <br>
+    <br>
+    <br>
+    <br>
+    <p2>16 de Março de 2026 Primeiro Beijo</p2>
+    <br>
+    <br>
+    <br>
+    <br>
+    <p3>15 de Abril de 2026 <br>
+        Primeiro Presente</p3>
+        <br>
+        <br>
+        <br>
+        <audio id="musica">
+         <source src="https://open.spotify.com/intl-pt/track/1DLKuppSYytOuxhtI6KBGu?si=115ff8e7e2aa4ca6" type="url">
+        </audio>
+        <button2><iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/track/1DLKuppSYytOuxhtI6KBGu?utm_source=generator" 
+        width="300" height="80" frameborder="0" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe></button2>
+      <br>
+      <br>
+      <br>
+        <div2><a href="index.html"><button>Voltar Para Carta!</button></a></div2>
+    <script>
+        // Data inicial: 22 de setembro de 2025 às 09:00:00
+    const dataInicial = new Date("2025-09-22T09:00:00");
+
+    function atualizarContagem() {
+      const agora = new Date();
+      const diferenca = agora - dataInicial; // diferença em milissegundos
+
+      // Converter para segundos totais
+      const segundosTotais = Math.floor(diferenca / 1000);
+
+      // Calcular componentes
+      const segundos = segundosTotais % 60;
+      const minutos = Math.floor(segundosTotais / 60) % 60;
+      const horas = Math.floor(segundosTotais / 3600) % 24;
+      const dias = Math.floor(segundosTotais / 86400);
+
+      // Data atual formatada
+      const dia = agora.getDate();
+      const mes = agora.getMonth() + 1; // meses começam em 0
+      const ano = agora.getFullYear();
+
+      document.getElementById("contador").textContent =
+        ` ${dias} Dias | ` +
+        ` ${horas}:${minutos}:${segundos} Horas | ` +
+        `Data: ${dia}/${mes}/${ano}`;
+    }
+
+    // Atualiza a cada segundo
+    setInterval(atualizarContagem, 1000);
+    </script>
+</main>
+</body>
+</html>
